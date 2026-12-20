@@ -1,0 +1,6 @@
+Course_ID,Course_Name,Course_Code,Credit_Hours,Semester,Department_ID,Lecturer_ID
+201,Database Systems,COMP 20079,15,Semester 1,1,101
+202,Web Development,COMP 10017,15,Semester 1,1,102
+203,Programming,COMP  10002,15,Semester 2,1,105
+204,Information Security,COMP 20043,15,Semester 2,1,104
+205,Business Management,COMP 20075,15,Semester 1,2,103

@@ -1,0 +1,41 @@
+
+Task 2d: Oracle Database Backup and Recovery
+
+Theoretical demonstration using Oracle Database 10g XE.
+These commands were not executed as practical work
+was not required for this task.
+
+Step 1: Verify existing records in SQL*Plus
+
+SELECT COUNT(*) FROM DEPARTMENT;
+SELECT COUNT(*) FROM PROGRAMME;
+
+Step 2: Create a logical backup using Windows CMD
+
+exp userid=MEC_STAFF@XE file=mec_backup.dmp log=backup.log tables=(DEPARTMENT,PROGRAMME) consistent=y
+
+Step 3: Simulate accidental data loss in SQL*Plus
+
+WARNING: Hypothetical example only. Do not execute
+against the working database.
+
+DELETE FROM PROGRAMME;
+COMMIT;
+
+Step 4: Verify data loss
+
+SELECT COUNT(*) FROM PROGRAMME;
+
+Step 5: Restore the affected table using Windows CMD
+
+imp userid=MEC_STAFF@XE file=mec_backup.dmp log=recovery.log tables=PROGRAMME ignore=y
+
+Step 6: Verify recovered records in SQL*Plus
+
+SELECT * FROM PROGRAMME;
+SELECT COUNT(*) FROM PROGRAMME;
+
+Expected result:
+All five original programme records are restored,
+assuming the backup and import complete successfully.
+The DEPARTMENT table remains unchanged.

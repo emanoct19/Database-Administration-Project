@@ -1,0 +1,57 @@
+
+DATABASE ADMINISTRATION PROJECT - MEC
+Task 2d: Backup and Recovery
+
+1. DATA PUMP EXPORT
+
+Command:
+expdp system/PASSWORD@//localhost:1521/FREEPDB1 \
+directory=DATA_PUMP_DIR \
+dumpfile=mec_backup.dmp \
+logfile=mec_export.log \
+schemas=REGISTRATION_USER
+
+Purpose:
+Data Pump Export creates a logical backup of database objects
+and data belonging to the specified schema.
+
+2. DATA PUMP IMPORT
+
+Command:
+impdp system/PASSWORD@//localhost:1521/FREEPDB1 \
+directory=DATA_PUMP_DIR \
+dumpfile=mec_backup.dmp \
+logfile=mec_import.log \
+schemas=REGISTRATION_USER
+
+Purpose:
+Data Pump Import restores database objects and data from
+an existing export file.
+
+3. ROLLBACK
+
+Example:
+DELETE FROM Student
+WHERE Student_ID = 1001;
+
+ROLLBACK;
+
+Purpose:
+ROLLBACK reverses uncommitted database changes and restores
+the data to its previous state within the transaction.
+
+4. FLASHBACK TABLE
+
+Example:
+FLASHBACK TABLE Student
+TO TIMESTAMP (SYSTIMESTAMP - INTERVAL '10' MINUTE);
+
+Purpose:
+Flashback Table can restore a table to an earlier point in time,
+provided the required database configuration and privileges
+are available.
+
+Note:
+These commands were included as theoretical backup and
+recovery examples in the assignment. They were not executed
+as practical demonstrations.

@@ -1,11 +1,24 @@
 
+OPTIONS (SKIP=1)
+
 LOAD DATA
-INFILE 'students.csv'
-INTO TABLE Student
+
+INFILE 'students_remaining.csv'
+
+INTO TABLE student
+
 APPEND
+
 FIELDS TERMINATED BY ','
+
 OPTIONALLY ENCLOSED BY '"'
+
+TRAILING NULLCOLS
+
 (
-    Student_ID,
-    Student_Name
+    student_id,
+    student_name,
+    email,
+    phone,
+    programme_id INTEGER EXTERNAL
 )

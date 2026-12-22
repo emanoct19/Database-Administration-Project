@@ -1,0 +1,22 @@
+Logical backup and recovery
+Step 1: Create a backup folder
+Using this 
+mkdir C:\backup
+
+Step 2: Take the backup precaution
+Using this it will save both tables into the file mec_backup.dmp
+exp mec_officer1/Mec#2026 tables=(student,exam_result) file=C:\backup\mec_backup.dmp log=C:\backup\exp.log
+
+Step 3: Accidental loss of data
+Using this midterm results are deleted and the counting drops from 10 to 6
+DELETE FROM exam_result WHERE exam_type = 'Midterm';
+COMMIT;
+SELECT COUNT(*) FROM exam_result;
+
+STEP 4:RESTORING LOST DATA 
+imp mec_officer1/Mec#2026 tables=(exam_result) file=C:\backup\mec_backup.dmp ignore=y log=C:\backup\imp.log
+ignore=y
+Allows for the import to proceed in case the table already exists. Only the 4 deleted rows are inserted, the remaining rows in the table are not inserted.
+Step 5:check the result 
+SELECT COUNT(*) FROM exam_result;
+Here the data counts back to 10 therefore data is recovered.

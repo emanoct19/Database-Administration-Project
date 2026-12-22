@@ -1,0 +1,5 @@
+Run in Command Prompt (not SQL*Plus), from the folder containing the files:
+
+cd C:\mec_load
+sqlldr userid=mec_officer1/Mec#2026 control=student.ctl log=student.log
+sqlldr userid=mec_officer1/Mec#2026 control=exam_result.ctl log=exam_result.log
